@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus Forge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blur bg-blur-1"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <main class="app">
+    <aside class="sidebar card">
+      <div>
+        <p class="eyebrow">FOCUS FORGE</p>
+        <h1>Собери фокус и работай глубже</h1>
+        <p class="muted">
+          Pomodoro-дэшборд для учёбы, работы и контроля прогресса.
+        </p>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <span>Сессий</span>
+          <strong id="sessionCount">0</strong>
+        </div>
+        <div class="mini-stat">
+          <span>Фокус</span>
+          <strong id="focusCount">0 мин</strong>
+        </div>
+      </div>
+
+      <div class="settings">
+        <h2>Настройки</h2>
+        <label>Работа (мин)
+          <input id="workInput" type="number" min="1" max="180" value="25" />
+        </label>
+        <label>Короткий перерыв (мин)
+          <input id="shortInput" type="number" min="1" max="60" value="5" />
+        </label>
+        <label>Длинный перерыв (мин)
+          <input id="longInput" type="number" min="1" max="120" value="15" />
+        </label>
+        <button id="saveSettings" class="btn secondary">Сохранить настройки</button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <section class="timer card">
+        <div class="modes">
+          <button class="mode-btn active" data-mode="work">Работа</button>
+          <button class="mode-btn" data-mode="short">Перерыв</button>
+          <button class="mode-btn" data-mode="long">Длинный</button>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="progress-ring" id="progressRing">
+            <div class="progress-inner">
+              <div id="time" class="time">25:00</div>
+              <div id="status" class="status">Режим работы</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="btn primary">Старт</button>
+          <button id="pauseBtn" class="btn">Пауза</button>
+          <button id="resetBtn" class="btn">Сброс</button>
+          <button id="soundBtn" class="btn">Звук: вкл</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card tasks-card">
+          <div class="card-head">
+            <h2>Задачи</h2>
+            <span id="taskCount">0 задач</span>
+          </div>
+
+          <div class="task-input">
+            <input id="taskInput" type="text" placeholder="Добавить задачу..." />
+            <button id="addTask" class="btn primary">Добавить</button>
+          </div>
+
+          <ul id="taskList" class="task-list"></ul>
+        </article>
+
+        <article class="card notes-card">
+          <div class="card-head">
+            <h2>Заметки</h2>
+            <span>На сегодня</span>
+          </div>
+          <textarea id="notes" rows="10" placeholder="Запиши план, идеи или важные мысли..."></textarea>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
